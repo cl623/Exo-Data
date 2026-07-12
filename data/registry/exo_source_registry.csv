@@ -1,0 +1,6 @@
+source_id,source_name,provider,domain,base_url,api_available,methodology_available,vintage_available,release_date_available,notes
+FRED,Federal Reserve Economic Data,Federal Reserve Bank of St. Louis,Macroeconomic,https://fred.stlouisfed.org/,yes,yes,yes,yes,Good for macroeconomic and financial indicators; vintage via ALFRED
+BLS,Bureau of Labor Statistics,Bureau of Labor Statistics,Labor and price data,https://www.bls.gov/,yes,yes,limited,yes,Good for CPI PPI employment wages and industry-level data
+SEC,SEC EDGAR,U.S. Securities and Exchange Commission,Company filings,https://www.sec.gov/edgar,yes,yes,no,yes,Good for 10-K filing dates XBRL and firm-level disclosures
+REGDATA,RegData,Mercatus Center,Regulatory data,https://www.regdata.org/,limited,yes,no,limited,Good for regulatory restriction and agency-level exposure
+FEDREG,Federal Register,Federal Register,Regulatory text,https://www.federalregister.gov/,yes,yes,no,yes,Good for rulemaking and agency activity

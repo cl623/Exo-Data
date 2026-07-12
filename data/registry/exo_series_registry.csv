@@ -1,0 +1,19 @@
+series_id,source_id,provider_series_id,series_name,domain,frequency,unit,geography_level,industry_level,potential_use_case,methodology_doc_url,human_review_status
+FRED_CPIAUCSL,FRED,CPIAUCSL,Consumer Price Index for All Urban Consumers,Price inflation,Monthly,Index,National,None,Revenue expectation; cost expectation; macro control,https://fred.stlouisfed.org/series/CPIAUCSL,Pending
+FRED_PCE,FRED,PCE,Personal Consumption Expenditures,Consumer demand,Monthly,Billions of dollars,National,None,Revenue expectation; demand environment,https://fred.stlouisfed.org/series/PCE,Pending
+FRED_DSPIC96,FRED,DSPIC96,Real Disposable Personal Income,Consumer demand,Monthly,Billions of chained dollars,National,None,Revenue expectation; going concern; macro control,https://fred.stlouisfed.org/series/DSPIC96,Pending
+FRED_UNRATE,FRED,UNRATE,Unemployment Rate,Labor market,Monthly,Percent,National,None,Going concern; allowance; demand risk,https://fred.stlouisfed.org/series/UNRATE,Pending
+FRED_FEDFUNDS,FRED,FEDFUNDS,Federal Funds Effective Rate,Interest rate,Monthly,Percent,National,None,Going concern; financing risk; discount rate,https://fred.stlouisfed.org/series/FEDFUNDS,Pending
+FRED_INDPRO,FRED,INDPRO,Industrial Production Index,Macro activity,Monthly,Index,National,None,Revenue expectation; going concern; macro control,https://fred.stlouisfed.org/series/INDPRO,Pending
+FRED_M2SL,FRED,M2SL,M2 Money Stock,Monetary,Monthly,Billions of dollars,National,None,Macro control; financing environment,https://fred.stlouisfed.org/series/M2SL,Pending
+FRED_DGS10,FRED,DGS10,10-Year Treasury Constant Maturity Rate,Interest rate,Daily,Percent,National,None,Going concern; discount rate; financing risk,https://fred.stlouisfed.org/series/DGS10,Pending
+BLS_CUUR0000SA0,BLS,CUUR0000SA0,Consumer Price Index All Urban Consumers,Price inflation,Monthly,Index,National,None,Revenue expectation; cost expectation,https://www.bls.gov/cpi/,Pending
+BLS_PCUSOP3000SOP3000,BLS,PCUSOP3000SOP3000,Producer Price Index by Commodity Final Demand,Producer price,Monthly,Index,National,None,COGS expectation; input cost pressure,https://www.bls.gov/ppi/,Pending
+BLS_CES0000000001,BLS,CES0000000001,All Employees Total Nonfarm,Labor market,Monthly,Thousands,National,None,Going concern; demand risk; employment environment,https://www.bls.gov/ces/,Pending
+BLS_PCU311351311351,BLS,PCU311351311351,PPI Chocolate and Confectionery Manufacturing,Producer price,Monthly,Index,National,Chocolate manufacturing,COGS expectation; inventory valuation; industry cost pressure,https://www.bls.gov/ppi/,Pending
+SEC_SUBMISSIONS,SEC,company_submissions,Company Submission Metadata,Filing data,Event-based,JSON,Firm,None,Filing date; reporting lag; disclosure analysis,https://www.sec.gov/edgar/sec-api-documentation,Pending
+SEC_COMPANY_TICKERS,SEC,company_tickers,Company Ticker Mapping,Filing data,Snapshot,JSON,Firm,None,Entity mapping; disclosure analysis,https://www.sec.gov/edgar/sec-api-documentation,Pending
+REGDATA_AGENCY_INDUSTRY,REGDATA,industry_agency_year,Industry-Year-Agency Regulatory Restrictions,Regulatory risk,Annual,Restriction count,Industry,Industry,Regulatory exposure; 10-K agency disclosure precision,https://www.regdata.org/,Pending
+REGDATA_INDUSTRY_YEAR,REGDATA,industry_year,Industry-Year Regulatory Restrictions,Regulatory risk,Annual,Restriction count,Industry,Industry,Regulatory exposure; industry risk,https://www.regdata.org/,Pending
+FEDREG_AGENCY_RULES,FEDREG,agency_documents,Agency Rulemaking Documents,Regulatory activity,Daily,Document count,National,Agency,Regulatory risk; agency activity; disclosure pressure,https://www.federalregister.gov/developers/documentation/api/v1,Pending
+FEDREG_PROPOSED_RULES,FEDREG,proposed_rules,Proposed Rules Documents,Regulatory activity,Daily,Document count,National,Agency,Regulatory risk; disclosure pressure,https://www.federalregister.gov/developers/documentation/api/v1,Pending
