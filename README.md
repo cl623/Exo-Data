@@ -33,6 +33,19 @@ exo-registry pipeline FRED_CPIAUCSL
 exo-registry summary FRED_CPIAUCSL
 ```
 
+### Offline sample database (no API key)
+
+Committed FRED-shaped fixtures under `data/fixtures/fred/` build a full sample DuckDB so ingest → clean → quality → summary can be verified without network access:
+
+```bash
+exo-registry build-sample
+EXO_DB_PATH=db/exo_registry_sample.duckdb exo-registry summary FRED_CPIAUCSL
+```
+
+Equivalent script: `python scripts/build_sample_db.py`.
+
+Override the output path with `--db-path` or `EXO_SAMPLE_DB_PATH`.
+
 Equivalent without the console script:
 
 ```bash
@@ -53,11 +66,13 @@ python scripts/seed_registry.py
 | `quality <series_id>` | Run mechanical quality checks |
 | `pipeline <series_id>` | ingest + clean + quality |
 | `summary <series_id>` | Print Overview-style series record |
+| `build-sample` | Build offline sample DuckDB from `data/fixtures` |
 
 ## Layout
 
 ```text
 data/registry/     Pilot source and series CSVs
+data/fixtures/     Offline FRED sample payloads for build-sample
 data/raw/          Immutable versioned downloads
 db/                DuckDB database file
 src/exo_registry/  Package modules (registry, ingest, transform, …)

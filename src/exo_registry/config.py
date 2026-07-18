@@ -13,10 +13,12 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 DATA_DIR = PROJECT_ROOT / "data"
 REGISTRY_DIR = DATA_DIR / "registry"
+FIXTURES_DIR = DATA_DIR / "fixtures"
 RAW_DIR = Path(os.getenv("EXO_RAW_DIR", DATA_DIR / "raw"))
 PROCESSED_DIR = DATA_DIR / "processed"
 DB_DIR = PROJECT_ROOT / "db"
 DB_PATH = Path(os.getenv("EXO_DB_PATH", DB_DIR / "exo_registry.duckdb"))
+SAMPLE_DB_PATH = Path(os.getenv("EXO_SAMPLE_DB_PATH", DB_DIR / "exo_registry_sample.duckdb"))
 
 SOURCE_REGISTRY_CSV = REGISTRY_DIR / "exo_source_registry.csv"
 SERIES_REGISTRY_CSV = REGISTRY_DIR / "exo_series_registry.csv"

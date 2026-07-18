@@ -6,10 +6,11 @@ import argparse
 import sys
 from typing import List, Optional
 
-from exo_registry.config import DB_PATH, ensure_directories
+from exo_registry.config import DB_PATH, SAMPLE_DB_PATH, ensure_directories
 from exo_registry.db import init_database
 from exo_registry.ingest import IngestError, ingest_series
 from exo_registry.registry import RegistryValidationError, seed_registry
+from exo_registry.sample import build_sample_database
 from exo_registry.summary import series_summary
 from exo_registry.transform import CleanError, clean_series, run_quality_checks
 
@@ -87,6 +88,37 @@ def cmd_summary(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_build_sample(args: argparse.Namespace) -> int:
+    """Build an offline sample DuckDB from committed FRED fixtures."""
+    ensure_directories()
+    db_path = args.db_path or SAMPLE_DB_PATH
+    try:
+        result = build_sample_database(db_path=db_path, overwrite=not args.keep_existing)
+    except (FileNotFoundError, ValueError, IngestError, CleanError) as exc:
+        print(f"Sample database build failed: {exc}", file=sys.stderr)
+        return 1
+
+    counts = result["counts"]
+    print(f"Built sample database at {result['db_path']}")
+    print(
+        f"Registry: {counts['sources']} sources, {counts['series']} series; "
+        f"loaded {len(result['fixture_series'])} fixture series"
+    )
+    print(
+        f"Rows: {counts['observations']} observations, "
+        f"{counts['downloads']} downloads, {counts['quality_flags']} quality flags"
+    )
+    for item in result["fixture_series"]:
+        checks = ", ".join(item["check_types"]) if item["check_types"] else "none"
+        print(
+            f"  - {item['series_id']}: {item['rows']} rows, "
+            f"{item['missing_values']} missing, flags=[{checks}]"
+        )
+    print(f"Raw fixtures copied under {result['raw_root']}")
+    print(f"Inspect with: EXO_DB_PATH={result['db_path']} exo-registry summary FRED_CPIAUCSL")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="exo-registry",
@@ -122,6 +154,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_sum = sub.add_parser("summary", help="Print Overview-style series summary")
     p_sum.add_argument("series_id")
     p_sum.set_defaults(func=cmd_summary)
+
+    p_sample = sub.add_parser(
+        "build-sample",
+        help="Build offline sample DuckDB from data/fixtures (no live API)",
+    )
+    p_sample.add_argument(
+        "--db-path",
+        default=None,
+        help=f"Output DuckDB path (default: {SAMPLE_DB_PATH})",
+    )
+    p_sample.add_argument(
+        "--keep-existing",
+        action="store_true",
+        help="Do not delete an existing sample database before rebuilding",
+    )
+    p_sample.set_defaults(func=cmd_build_sample)
 
     return parser
 
